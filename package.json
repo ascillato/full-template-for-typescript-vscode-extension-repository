@@ -101,7 +101,7 @@
     "eslint-plugin-spellcheck": "^0.0.20",
     "globals": "^17.15.0",
     "mocha": "^12.0.3",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typedoc": "0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
