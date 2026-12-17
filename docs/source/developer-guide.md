@@ -19,8 +19,8 @@ This extension welcomes contributions from the community. Please review the [CON
 
 ### Dependency compatibility
 
-The dependency overrides require `minimatch >=11.0.1` and Mocha's `glob ^14.0.4`
-to address known security advisories. The lockfile selects `minimatch 11.0.5`.
+The dependency overrides require `minimatch >=11.0.8` and Mocha's `glob ^14.0.4`
+to address known security advisories. The lockfile selects `minimatch 11.0.13`.
 Run `npm audit` after dependency updates to check the complete development toolchain.
 
 TypeDoc is pinned to `0.28.20` because installation applies a small compatibility
