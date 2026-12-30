@@ -30,9 +30,13 @@ source discovery. If installing with `--ignore-scripts`, run `npm run postinstal
 before generating documentation. When upgrading TypeDoc, check whether this
 patch is still necessary and update or remove it together with the version pin.
 
-TypeScript remains at `6.0.3`, the newest version supported by both TypeDoc and
-the ESLint parser. VS Code type definitions stay on `~1.134.0` to match
-`engines.vscode` and preserve compatibility with the declared minimum VS Code version.
+The build and watch scripts use TypeScript 7.1 through the `@typescript/native`
+npm alias. TypeDoc and typescript-eslint still require the TypeScript 6.0 API
+under the name `typescript`. Both TypeScript versions provide `tsc`, so use
+`npm run compile` to select TypeScript 7 consistently.
+
+When updating `@types/vscode`, check compatibility with the minimum VS Code
+version declared in `engines.vscode`.
 
 ## Packaging and installation
 
@@ -58,13 +62,10 @@ Or run everything at once:
 make all
 ```
 
-## Linting and formatting
+## Type checking, linting, and formatting
 
-Install lint dependencies and run checks:
-```bash
-npm install --save-dev eslint prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-config-prettier eslint-plugin-prettier
-make check
-```
+Run `make check` to install dependencies, type-check the extension without
+writing build output, and run ESLint and Prettier.
 
 ## Documentation
 

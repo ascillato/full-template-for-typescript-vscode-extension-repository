@@ -18,7 +18,7 @@ check: ## Linting and type checking
 	printf "$(YELLOW)\n\nStart Linting and type checking at %s\n\n$(RESET)\n" "$$ts"
 
 	@ts=""; \
-	if npm install && npm run lint && npm run format:check; then \
+	if npm install && npm run compile -- --noEmit && npm run lint && npm run format:check; then \
 		ts="$$(date +"%Y-%m-%dT%H:%M:%S%z")"; \
 		printf "$(BLUE)\n\nCheck completed at %s\n\n$(RESET)\n" "$$ts"; \
 	else \

@@ -63,6 +63,9 @@ jobs:
       - name: Compile extension
         run: npm run compile
 
+      - name: Validate VSIX manifest and list package contents
+        run: npx vsce ls --no-dependencies
+
   # 3. Tests (Vitest + E2E)
   test:
     runs-on: ubuntu-latest

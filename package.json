@@ -7,7 +7,7 @@
   "publisher": "template",
   "author": "Extension Template Maintainers",
   "engines": {
-    "vscode": "^1.134.0"
+    "vscode": "^1.150.0"
   },
   "repository": {
     "type": "git",
@@ -68,8 +68,8 @@
   "scripts": {
     "postinstall": "node ./scripts/patch-typedoc.cjs",
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "compile": "node ./node_modules/@typescript/native/bin/tsc -p ./",
+    "watch": "npm run compile -- --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:docs": "cspell --config ./cspell.json --no-progress \"*.md\" \"docs/**/*.{md,txt}\"",
@@ -88,8 +88,9 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
     "@types/vscode": "~1.150.0",
-    "@typescript-eslint/eslint-plugin": "^8.77.0",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@typescript/native": "npm:typescript@~7.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
@@ -103,7 +104,7 @@
     "mocha": "^12.0.3",
     "prettier": "^3.10.3",
     "typedoc": "0.28.20",
-    "typescript": "^7.1.2",
+    "typescript": "~6.0.3",
     "vitest": "^5.1.1"
   },
   "overrides": {
@@ -114,6 +115,6 @@
     }
   },
   "allowScripts": {
-    "@vscode/vsce-sign@2.1.0": true
+    "@vscode/vsce-sign@2.1.1": true
   }
 }
